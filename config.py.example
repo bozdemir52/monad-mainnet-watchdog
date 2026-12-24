@@ -1,9 +1,34 @@
+# Copy this file to config.py and fill in your credentials.
+# config.py is ignored by git so future updates won't overwrite your secrets.
+
 TELEGRAM_BOT_TOKEN = "YOUR_BOT_TOKEN_HERE"
 TELEGRAM_CHAT_ID = "YOUR_CHAT_ID_HERE"
-NODE_RPC_URL = "http://localhost:8080"
+DISCORD_WEBHOOK_URL = ""  # Optional Discord Webhook URL
 
-# --- VALIDATOR AND HARDWARE SETTINGS ---
-VALIDATOR_MONIKER = "VAL_MONIKER_HERE"  # Enter your own Validator moniker
-ALERT_CPU_THRESHOLD = 90  # Alert if CPU usage exceeds 90%
-ALERT_DISK_THRESHOLD = 90 # Alert if Disk usage exceeds 90%
-ALERT_RAM_THRESHOLD = 90  # Alert if RAM usage exceeds 90%
+# Optional External Heartbeat Server (Dead-Man's Switch)
+WATCHDOG_SERVER_IP = ""   # e.g., "http://1.2.3.4:5000"
+HEARTBEAT_SECRET = ""     # Optional shared secret matching heartbeat_server.py
+
+# Local Node Endpoints
+NODE_RPC_URL = "http://localhost:8080"
+PROMETHEUS_METRICS_URL = "http://127.0.0.1:8889/metrics"
+
+# Validator Settings
+VALIDATOR_MONIKER = "VAL_MONIKER_HERE"
+VALIDATOR_ADDRESS = "YOUR_VALIDATOR_SECP_PUBKEY_OR_ADDRESS"
+HUGINN_BASE_URL = "https://validator-api.huginn.tech/monad-api"
+
+# Alert Thresholds
+ALERT_CPU_THRESHOLD = 85
+ALERT_RAM_THRESHOLD = 85
+ALERT_DISK_THRESHOLD = 90
+ALERT_TIMEOUT_THRESHOLD = 3
+ALERT_TPS_THRESHOLD = 4500
+ALERT_GAS_SEC_THRESHOLD = 300_000_000
+ALERT_BASE_FEE_THRESHOLD = 150
+STAKE_THRESHOLD = 10_000_000
+API_LAG_THRESHOLD = 5000
+
+# Anti-Noise Controls
+SUSTAINED_BREACH_COUNT = 3
+ALERT_COOLDOWN_SECONDS = 300
